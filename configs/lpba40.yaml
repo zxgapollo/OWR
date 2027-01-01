@@ -1,0 +1,35 @@
+# LPBA40, 54 regions, inter-subject pairs.
+name: LPBA40
+score: dice
+spacing: [1.0, 1.0, 1.0]
+labels: {first: 1, last: 54}
+label_policy: either
+dice_eps: 1.0e-5
+
+methods:
+  lpr: {method: lpr}
+  owr: {method: owr}
+  scalar_mean: {method: scalar, scalar_factor: 1.0}
+  sequential: {method: sequential}
+  morphon30: {method: morphon, iterations: 30, sigma: 1.0, kappa: 0.5}
+  io50: {method: io, steps: 50, lr: 0.3, diffusion: 10.0, similarity: ncc}
+  regttr10: {method: regttr, steps: 10, lr: 0.1}
+
+# Settings selected on development pairs for each baseline (Tables C.13 and C.14).
+# Select a group with --baseline.
+tuned:
+  SACB-Net:
+    io_tuned: {method: io, steps: 5, lr: 0.03, diffusion: 10.0, similarity: ncc}
+    regttr_tuned: {method: regttr, steps: 10, lr: 0.1}
+    io_after_owr: {method: io, steps: 20, lr: 0.3, diffusion: 10.0, similarity: ncc}
+    regttr_after_owr: {method: regttr, steps: 10, lr: 0.025}
+  TransMorph:
+    io_tuned: {method: io, steps: 5, lr: 0.03, diffusion: 1.0, similarity: ncc}
+    regttr_tuned: {method: regttr, steps: 10, lr: 0.1}
+    io_after_owr: {method: io, steps: 20, lr: 0.3, diffusion: 10.0, similarity: ncc}
+    regttr_after_owr: {method: regttr, steps: 10, lr: 0.1}
+  VoxelMorph:
+    io_tuned: {method: io, steps: 5, lr: 0.03, diffusion: 1.0, similarity: ncc}
+    regttr_tuned: {method: regttr, steps: 10, lr: 0.1}
+    io_after_owr: {method: io, steps: 20, lr: 0.3, diffusion: 10.0, similarity: ncc}
+    regttr_after_owr: {method: regttr, steps: 10, lr: 0.1}

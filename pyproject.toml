@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owr-registration"
+version = "1.0.0"
+description = "Observability-weighted refinement for learned deformable image registration"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "Xiaoguang Zhu"}, {name = "Xianjin Dai", email = "xjdai@stanford.edu"}]
+dependencies = ["torch>=2.0", "numpy>=1.23", "scipy>=1.9", "nibabel>=4.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Repository = "https://github.com/zxgapollo/OWR"
+
+[tool.setuptools.packages.find]
+include = ["owr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["B905", "B008", "B023"]  # zip lengths, frozen dataclass defaults, closures called in the loop
